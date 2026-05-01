@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FootNova Signup</title>
+</head>
+<body>
+
+<h1>Join FootNova</h1>
+
+<form id="signupForm">
+  <input type="text" id="name" placeholder="Name" required><br><br>
+  <input type="text" id="phone" placeholder="Phone" required><br><br>
+  <button type="submit">Submit</button>
+</form>
+
+<p id="message"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+  const supabaseUrl = "sb_publishable_-t7R6CWf3KMVTVfQFxOB9w_B5CgXgpO";
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2c3R6dW5iZ2Nhb3FuYXlidXd2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc2NTkyODEsImV4cCI6MjA5MzIzNTI4MX0.TbvHDmN-Hd86wf3_jAWZFQghK3-LhMt2SmYrFkHHEWM";
+
+  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+  const form = document.getElementById("signupForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+
+    const { error } = await supabase
+      .from("players")
+      .insert([{ name, phone }]);
+
+    if (error) {
+      message.innerText = "Error: " + error.message;
+    } else {
+      message.innerText = "Successfully registered!";
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
